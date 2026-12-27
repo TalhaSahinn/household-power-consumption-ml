@@ -1,0 +1,15 @@
+{
+  "raw_rows": 2075259,
+  "clean_rows": 34149,
+  "causal_rows": 34149,
+  "no_impute_rows": 34085,
+  "short_gap_minutes_filled": 288,
+  "common_hours": 34149,
+  "same_index_exact": true,
+  "hours_affected_by_any_col_diff": 64,
+  "hours_affected_pct": 0.1874,
+  "hours_affected_gap_diff": 63,
+  "max_abs_diff_global_active_power_kw": 0.32795,
+  "mean_abs_diff_on_affected_gap_kw": 0.017965,
+  "mean_abs_diff_overall_gap_kw": 3.3e-05
+}

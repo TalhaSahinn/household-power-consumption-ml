@@ -1,0 +1,4 @@
+Veri Seti,Saat Sayısı,GAP Ortalama (kW),GAP Std (kW),Başlangıç,Bitiş
+temiz_saatlik_veri.csv (İki yönlü interpolasyon),34149,1.091542562124806,0.8975051123120685,2006-12-16 18:00:00,2010-11-26 20:00:00
+nedensel_saatlik_veri.csv (İleri taşıma / ffill),34149,1.0915116323562428,0.8974979365517787,2006-12-16 18:00:00,2010-11-26 20:00:00
+ham_tam_saatlik_veri.csv (Doldurmasız),34085,1.0903613036037358,0.8967375663749121,2006-12-16 18:00:00,2010-11-26 20:00:00
