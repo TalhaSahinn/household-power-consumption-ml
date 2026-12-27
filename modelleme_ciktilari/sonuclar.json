@@ -1,0 +1,423 @@
+{
+  "proje": "Individual Household Electric Power Consumption — ML Modelleme",
+  "hedef": "Global_active_power(t+1) [kW, saatlik ortalama güç]",
+  "veri_dosyasi_ana": "modelleme_ciktilari/veri/nedensel_saatlik_veri.csv",
+  "interpolasyon_karsilastirma": {
+    "raw_rows": 2075259,
+    "clean_rows": 34149,
+    "causal_rows": 34149,
+    "no_impute_rows": 34085,
+    "short_gap_minutes_filled": 288,
+    "common_hours": 34149,
+    "same_index_exact": true,
+    "hours_affected_by_any_col_diff": 64,
+    "hours_affected_pct": 0.1874,
+    "hours_affected_gap_diff": 63,
+    "max_abs_diff_global_active_power_kw": 0.32795,
+    "mean_abs_diff_on_affected_gap_kw": 0.017965,
+    "mean_abs_diff_overall_gap_kw": 3.3e-05
+  },
+  "ozellik_bilgi": {
+    "asfreq_toplam_saat": 34587,
+    "asfreq_eksik_saat": 438,
+    "modelleme_satir_sayisi": 34139,
+    "kalan_nan_toplam": 1302
+  },
+  "ozellik_sayisi": 26,
+  "ozellik_listesi": [
+    "hedef_saat",
+    "hedef_gun_no",
+    "hedef_ay",
+    "hedef_hafta_sonu",
+    "saat_sin",
+    "saat_cos",
+    "gun_sin",
+    "gun_cos",
+    "ay_sin",
+    "ay_cos",
+    "gap_t",
+    "grp_t",
+    "voltage_t",
+    "sub1_t",
+    "sub2_t",
+    "sub3_t",
+    "gap_t_eksi_1",
+    "gap_t_eksi_2",
+    "gap_t_eksi_3",
+    "gap_hedef_lag_24s",
+    "gap_hedef_lag_168s",
+    "gap_roll_mean_6s",
+    "gap_roll_mean_24s",
+    "gap_roll_std_24s",
+    "gap_roll_mean_168s",
+    "sub3_roll_mean_6s"
+  ],
+  "poly_ozellikleri": [
+    "gap_t",
+    "gap_t_eksi_1",
+    "gap_hedef_lag_24s",
+    "gap_roll_mean_24s",
+    "sub3_t",
+    "saat_sin",
+    "saat_cos",
+    "hedef_hafta_sonu"
+  ],
+  "bolme": {
+    "toplam": 34139,
+    "egitim": 23897,
+    "dogrulama": 5120,
+    "test": 5122,
+    "egitim_tarih": [
+      "2006-12-16 18:00:00",
+      "2009-09-13 10:00:00"
+    ],
+    "dogrulama_tarih": [
+      "2009-09-13 11:00:00",
+      "2010-04-18 13:00:00"
+    ],
+    "test_tarih": [
+      "2010-04-18 14:00:00",
+      "2010-11-26 19:00:00"
+    ]
+  },
+  "regresyon_dogrulama_tablosu": [
+    {
+      "Model": "Random Forest",
+      "En İyi Hiperparametreler": "{'max_depth': 16, 'min_samples_leaf': 10, 'n_estimators': 200}",
+      "Eğitim MAE": 0.2674003508918109,
+      "Eğitim RMSE": 0.4114140111441344,
+      "Eğitim R2": 0.8038907866772735,
+      "CV RMSE": 0.5393575517091841,
+      "Doğrulama MAE": 0.3534595766685415,
+      "Doğrulama MSE": 0.2697641864521993,
+      "Doğrulama RMSE": 0.5193882810116139,
+      "Doğrulama R2": 0.6601407589605328,
+      "Süre (sn)": 49.14,
+      "Not": "Ölçeklendirme uygulanmadı (3-kat TSS)"
+    },
+    {
+      "Model": "Polynomial Regression",
+      "En İyi Hiperparametreler": "degree=2 (8 temel özellik)",
+      "Eğitim MAE": 0.4004627285772229,
+      "Eğitim RMSE": 0.5744658934139308,
+      "Eğitim R2": 0.6176436208762273,
+      "CV RMSE": 0.5638914557190613,
+      "Doğrulama MAE": 0.4038293803092737,
+      "Doğrulama MSE": 0.325114294734587,
+      "Doğrulama RMSE": 0.5701879468513754,
+      "Doğrulama R2": 0.59040857530895,
+      "Süre (sn)": 2.3,
+      "Not": "8 temel özellik üzerinde 2. derece"
+    },
+    {
+      "Model": "Decision Tree",
+      "En İyi Hiperparametreler": "{'max_depth': 8, 'min_samples_leaf': 50}",
+      "Eğitim MAE": 0.3660151666882893,
+      "Eğitim RMSE": 0.5509627324516949,
+      "Eğitim R2": 0.6482903460600484,
+      "CV RMSE": 0.5840769251503526,
+      "Doğrulama MAE": 0.38586872351389206,
+      "Doğrulama MSE": 0.3253351233374195,
+      "Doğrulama RMSE": 0.5703815594296676,
+      "Doğrulama R2": 0.5901303669880253,
+      "Süre (sn)": 3.41,
+      "Not": "Ölçeklendirme uygulanmadı"
+    },
+    {
+      "Model": "Linear Regression",
+      "En İyi Hiperparametreler": "Varsayılan (OLS)",
+      "Eğitim MAE": 0.41191916050151567,
+      "Eğitim RMSE": 0.5872444059139367,
+      "Eğitim R2": 0.6004440352723286,
+      "CV RMSE": 0.5747844943405631,
+      "Doğrulama MAE": 0.4144557105308989,
+      "Doğrulama MSE": 0.33374254354063104,
+      "Doğrulama RMSE": 0.5777045469274333,
+      "Doğrulama R2": 0.5795383774176468,
+      "Süre (sn)": 0.23,
+      "Not": "Ölçeklendirilmiş tüm özellikler"
+    },
+    {
+      "Model": "KNN Regressor",
+      "En İyi Hiperparametreler": "{'n_neighbors': 35, 'weights': 'distance'}",
+      "Eğitim MAE": 9.670839448429704e-08,
+      "Eğitim RMSE": 3.077561527721194e-07,
+      "Eğitim R2": 0.9999999999998903,
+      "CV RMSE": 0.6197965733492595,
+      "Doğrulama MAE": 0.40352081976228477,
+      "Doğrulama MSE": 0.33445229746055316,
+      "Doğrulama RMSE": 0.5783185086615793,
+      "Doğrulama R2": 0.5786442022800131,
+      "Süre (sn)": 1.34,
+      "Not": "StandardScaler uygulandı (3-kat TSS)"
+    },
+    {
+      "Model": "SVR (RBF)",
+      "En İyi Hiperparametreler": "{'C': 1.0, 'epsilon': 0.1}",
+      "Eğitim MAE": 0.2605503250689067,
+      "Eğitim RMSE": 0.42365683272125115,
+      "Eğitim R2": 0.7230653552116861,
+      "CV RMSE": 0.5755204370665231,
+      "Doğrulama MAE": 0.3989116785084191,
+      "Doğrulama MSE": 0.3371575005096437,
+      "Doğrulama RMSE": 0.5806526504801677,
+      "Doğrulama R2": 0.5752360840000706,
+      "Süre (sn)": 3.12,
+      "Not": "Son 6,000 eğitim örneği (StandardScaler)"
+    },
+    {
+      "Model": "Baseline (Persistence)",
+      "En İyi Hiperparametreler": "Yok (y(t+1)=y(t))",
+      "Eğitim MAE": 0.44619165585638365,
+      "Eğitim RMSE": 0.6948224898253199,
+      "Eğitim R2": 0.44064493389682213,
+      "CV RMSE": NaN,
+      "Doğrulama MAE": 0.4676123372395834,
+      "Doğrulama MSE": 0.4843128255501302,
+      "Doğrulama RMSE": 0.6959258764768919,
+      "Doğrulama R2": 0.38984417656821546,
+      "Süre (sn)": 0.0,
+      "Not": "Referans başlangıç modeli"
+    }
+  ],
+  "en_iyi_regresyon_modeli": "Random Forest",
+  "nihai_test_en_iyi": {
+    "MAE": 0.3040188785435862,
+    "MSE": 0.1992259064509628,
+    "RMSE": 0.44634729354053754,
+    "R2": 0.6045079190770558
+  },
+  "nihai_test_baseline": {
+    "MAE": 0.3861078550045555,
+    "MSE": 0.3409569614440973,
+    "RMSE": 0.5839152005592056,
+    "R2": 0.3231513883467717
+  },
+  "interpolasyon_duyarlilik_temiz_test": {
+    "MAE": 0.30428154897875764,
+    "MSE": 0.1994301139483166,
+    "RMSE": 0.4465759889966282,
+    "R2": 0.6040984913516414
+  },
+  "ozellik_onemleri_ilk10": [
+    {
+      "Özellik": "gap_t",
+      "Önem": 0.6649134029042173
+    },
+    {
+      "Özellik": "gap_hedef_lag_168s",
+      "Önem": 0.039941214659583626
+    },
+    {
+      "Özellik": "saat_sin",
+      "Önem": 0.030661207779877513
+    },
+    {
+      "Özellik": "hedef_saat",
+      "Önem": 0.028874851778391664
+    },
+    {
+      "Özellik": "sub3_t",
+      "Önem": 0.02726600920719087
+    },
+    {
+      "Özellik": "saat_cos",
+      "Önem": 0.024874617404515423
+    },
+    {
+      "Özellik": "gap_hedef_lag_24s",
+      "Önem": 0.021412744726511154
+    },
+    {
+      "Özellik": "sub3_roll_mean_6s",
+      "Önem": 0.01895911713417559
+    },
+    {
+      "Özellik": "sub2_t",
+      "Önem": 0.016498739445597946
+    },
+    {
+      "Özellik": "gap_t_eksi_1",
+      "Önem": 0.015759936596076374
+    }
+  ],
+  "siniflandirma": {
+    "esik_q75_egitim_kw": 1.5763666666666665,
+    "en_iyi_model": "Random Forest",
+    "dogrulama_tablosu": [
+      {
+        "Model": "Random Forest",
+        "Accuracy": 0.8455078125,
+        "Precision": 0.7782987273945077,
+        "Recall": 0.7163995067817509,
+        "F1": 0.7460674157303371,
+        "ROC_AUC": 0.9192876817402793,
+        "Süre (sn)": 0.75,
+        "Not": "Tam eğitim seti"
+      },
+      {
+        "Model": "Decision Tree",
+        "Accuracy": 0.82109375,
+        "Precision": 0.7482419127988749,
+        "Recall": 0.655980271270037,
+        "F1": 0.6990801576872536,
+        "ROC_AUC": 0.8960357124980349,
+        "Süre (sn)": 0.24,
+        "Not": "Tam eğitim seti"
+      },
+      {
+        "Model": "Logistic Regression",
+        "Accuracy": 0.8123046875,
+        "Precision": 0.7693561532192339,
+        "Recall": 0.5819975339087546,
+        "F1": 0.6626886626886627,
+        "ROC_AUC": 0.8945051567251041,
+        "Süre (sn)": 0.07,
+        "Not": "Tam eğitim seti"
+      },
+      {
+        "Model": "KNN Classifier",
+        "Accuracy": 0.8158203125,
+        "Precision": 0.771382893685052,
+        "Recall": 0.594944512946979,
+        "F1": 0.6717716672467804,
+        "ROC_AUC": 0.8872003836611938,
+        "Süre (sn)": 0.04,
+        "Not": "Tam eğitim seti"
+      },
+      {
+        "Model": "SVC (RBF)",
+        "Accuracy": 0.81328125,
+        "Precision": 0.7613814756671899,
+        "Recall": 0.5980271270036991,
+        "F1": 0.669889502762431,
+        "ROC_AUC": 0.8858886423737643,
+        "Süre (sn)": 2.32,
+        "Not": "Son 6,000 eğitim örneği"
+      },
+      {
+        "Model": "Gaussian Naive Bayes",
+        "Accuracy": 0.7359375,
+        "Precision": 0.5712777191129884,
+        "Recall": 0.6670776818742293,
+        "F1": 0.6154721274175199,
+        "ROC_AUC": 0.8126555847660702,
+        "Süre (sn)": 0.05,
+        "Not": "Tam eğitim seti"
+      }
+    ],
+    "nihai_test": {
+      "Model": "Random Forest",
+      "Esik_kW": 1.5763666666666665,
+      "Accuracy": 0.8715345568137446,
+      "Precision": 0.7234957020057307,
+      "Recall": 0.520618556701031,
+      "F1": 0.605515587529976,
+      "ROC_AUC": 0.9078717497963967
+    }
+  },
+  "kumeleme": {
+    "tam_gun_sayisi": 1416,
+    "secili_k": 3,
+    "kmeans_silhouette": 0.2357486752574817,
+    "agglomerative_silhouette": 0.2219149260322711,
+    "ari_kmeans_agglomerative": 0.5894052781222331,
+    "k_tablo": [
+      {
+        "k": 2,
+        "WCSS": 10686.872217296986,
+        "Silhouette": 0.27808727961132607
+      },
+      {
+        "k": 3,
+        "WCSS": 8855.185183285364,
+        "Silhouette": 0.23594210615753342
+      },
+      {
+        "k": 4,
+        "WCSS": 7688.241675120527,
+        "Silhouette": 0.23716576893209027
+      },
+      {
+        "k": 5,
+        "WCSS": 6973.679803689267,
+        "Silhouette": 0.18652721591750496
+      },
+      {
+        "k": 6,
+        "WCSS": 6494.166662816778,
+        "Silhouette": 0.18601598846328546
+      },
+      {
+        "k": 7,
+        "WCSS": 6084.480213725919,
+        "Silhouette": 0.18709706338992263
+      },
+      {
+        "k": 8,
+        "WCSS": 5727.210358232547,
+        "Silhouette": 0.18971871376838859
+      },
+      {
+        "k": 9,
+        "WCSS": 5474.610046967312,
+        "Silhouette": 0.18669366859441008
+      },
+      {
+        "k": 10,
+        "WCSS": 5249.8505275402495,
+        "Silhouette": 0.19084506645754035
+      }
+    ],
+    "kume_profilleri": [
+      {
+        "KMeans_Kume": 0,
+        "gap_ort": 0.6308577916666667,
+        "gap_std": 0.4536145340493173,
+        "gap_maks": 1.7917065833333334,
+        "gap_min": 0.24483541666666667,
+        "sub1_top": 590.2325,
+        "sub2_top": 883.7125,
+        "sub3_top": 5593.6825,
+        "gece_ort": 0.42769741666666666,
+        "sabah_ort": 0.77136475,
+        "ogle_ort": 0.5276932916666667,
+        "aksam_ort": 0.7966757083333333,
+        "Gun_Sayisi": 400,
+        "Oran (%)": 28.24858757062147
+      },
+      {
+        "KMeans_Kume": 1,
+        "gap_ort": 1.1283430243651842,
+        "gap_std": 0.7897176743002646,
+        "gap_maks": 2.94670810215764,
+        "gap_min": 0.2875291501541171,
+        "sub1_top": 1571.6076618229854,
+        "sub2_top": 1565.7186261558784,
+        "sub3_top": 10279.840158520476,
+        "gece_ort": 0.46581298253339204,
+        "sabah_ort": 1.4053169969176573,
+        "ogle_ort": 1.0620610083663584,
+        "aksam_ort": 1.5801811096433291,
+        "Gun_Sayisi": 757,
+        "Oran (%)": 53.46045197740112
+      },
+      {
+        "KMeans_Kume": 2,
+        "gap_ort": 1.6940257507507508,
+        "gap_std": 1.1450550344154862,
+        "gap_maks": 4.3059347490347495,
+        "gap_min": 0.34475353925353924,
+        "sub1_top": 3324.837837837838,
+        "sub2_top": 4265.2972972972975,
+        "sub3_top": 12176.328185328186,
+        "gece_ort": 0.7334741098241098,
+        "sabah_ort": 1.6171453024453026,
+        "ogle_ort": 1.935498241098241,
+        "aksam_ort": 2.4899853496353495,
+        "Gun_Sayisi": 259,
+        "Oran (%)": 18.2909604519774
+      }
+    ]
+  }
+}
